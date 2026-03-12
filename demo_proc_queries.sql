@@ -298,16 +298,17 @@ SELECT distinct
 FROM udm_staging.patient_demographics;
 
 -- Gender 
-SELECT distinct
+SELECT
     gender,
 
     CASE
-        WHEN LOWER(TRIM(gender)) = 'male' THEN 'Male'
-        WHEN LOWER(TRIM(gender)) = 'female' THEN 'Female'
-        WHEN LOWER(TRIM(gender)) IN ('u','un','unknown','') THEN 'Unknown'
-        ELSE 'Other'
+        WHEN gender IS NULL OR TRIM(gender) = '' THEN 'Unknown'
+        WHEN LOWER(TRIM(gender)) IN ('m','male') THEN 'Male'
+        WHEN LOWER(TRIM(gender)) IN ('f','female') THEN 'Female'
+        WHEN LOWER(TRIM(gender)) = 'other' THEN 'Other'
+        WHEN LOWER(TRIM(gender)) IN ('u','un','unknown') THEN 'Unknown'
+        ELSE 'Flagged'
     END AS gender_hl7_std
-
 FROM udm_staging.patient_demographics;
 
 -- Procedures 
