@@ -297,6 +297,18 @@ SELECT distinct
 
 FROM udm_staging.patient_demographics;
 
+-- Gender 
+SELECT distinct
+    gender,
+
+    CASE
+        WHEN LOWER(TRIM(gender)) = 'male' THEN 'Male'
+        WHEN LOWER(TRIM(gender)) = 'female' THEN 'Female'
+        WHEN LOWER(TRIM(gender)) IN ('u','un','unknown','') THEN 'Unknown'
+        ELSE 'Other'
+    END AS gender_hl7_std
+
+FROM udm_staging.patient_demographics;
 
 -- Procedures 
 -- Flagging codes that do not match standards CPT and HCPCS
